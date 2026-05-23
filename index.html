@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Error Log Parser</title>
+  <style>
+    :root {
+      --bg: #edf6f4;
+      --panel: #ffffff;
+      --text: #16302b;
+      --muted: #49625d;
+      --accent: #0f766e;
+      --accent-soft: #d9f3ee;
+      --border: #c8e2dc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, #f7fffd 0%, transparent 32%),
+        linear-gradient(180deg, #dff2ee 0%, var(--bg) 100%);
+    }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 20px 72px;
+    }
+    .hero, .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 18px 44px rgba(15, 23, 42, 0.08);
+    }
+    .hero {
+      padding: 40px 32px;
+      margin-bottom: 24px;
+    }
+    .grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+    .panel {
+      padding: 28px;
+    }
+    h1, h2 {
+      margin-top: 0;
+      line-height: 1.12;
+    }
+    p, li {
+      line-height: 1.65;
+      color: var(--muted);
+    }
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    code {
+      background: #eff8f5;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    nav {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">Read-Only MCP App</div>
+      <h1>Error Log Parser</h1>
+      <p>This app extracts structured error details from raw error logs, including error type, file path, line number, and core message.</p>
+      <p>ChatGPT should use this app when a developer, Codex workflow, or agent pipeline needs to convert raw error logs or stack traces into a deterministic structured object before repair, analysis, or routing.</p>
+      <p>It does not fix code, explain causes, provide debugging advice, execute code, access external systems, or store user data.</p>
+      <nav>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="/support">Support</a>
+        <a href="/health">Health</a>
+      </nav>
+    </section>
+
+    <section class="grid">
+      <article class="panel">
+        <h2>What It Does</h2>
+        <ul>
+          <li>Extracts error type from common error logs and stack traces.</li>
+          <li>Extracts file path and line number when available.</li>
+          <li>Extracts the core error message.</li>
+          <li>Returns a fixed structured JSON result for downstream tools.</li>
+        </ul>
+      </article>
+
+      <article class="panel">
+        <h2>When ChatGPT Should Use It</h2>
+        <ul>
+          <li>When the user provides an actual error log or stack trace.</li>
+          <li>When an agent workflow needs a deterministic parser before a code repair step.</li>
+          <li>When raw logs need to be converted into structured error objects.</li>
+          <li>When the workflow must stay read-only and avoid side effects.</li>
+        </ul>
+      </article>
+
+      <article class="panel">
+        <h2>What It Does Not Do</h2>
+        <ul>
+          <li>It does not fix code.</li>
+          <li>It does not explain why an error happened.</li>
+          <li>It does not provide debugging advice.</li>
+          <li>It does not execute code or read project files.</li>
+          <li>It does not call external systems or external APIs.</li>
+          <li>It does not store request data or create user state.</li>
+        </ul>
+      </article>
+
+      <article class="panel">
+        <h2>MCP Endpoint</h2>
+        <p>The MCP endpoint is <code>POST /mcp</code>. Health is available at <code>GET /health</code>.</p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
